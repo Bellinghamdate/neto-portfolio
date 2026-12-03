@@ -1,0 +1,96 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {font:100%/1.6 "Be Vietnam Pro","Segoe UI",sans-serif;color:#d7e2ea;background:#0c0c0c;--pad:clamp(1.2rem,3vw,3rem)}
+* {box-sizing:border-box}
+body,main,#root {margin:0;background:#0c0c0c}
+main {overflow-x:clip;isolation:isolate}
+.tubes-background {position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4}
+.tubes-background canvas {display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce) {.tubes-background {display:none}}
+a:focus-visible {outline:3px solid #ec9eff;outline-offset:5px}
+a:hover {opacity:.8}
+.hero {min-height:42rem;height:100svh;position:relative;display:flex;flex-direction:column;isolation:isolate;padding:0 var(--pad)}
+nav,.hero-foot,footer {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+nav {padding-top:clamp(1rem,2vw,2rem);z-index:2}
+nav a,.contact-pill,.hero-foot p {text-transform:uppercase;letter-spacing:.065em}
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+.beam-link {
+  --surface: #101014;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem clamp(.75rem, 2vw, 2rem);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(var(--surface), #101014) padding-box,
+    conic-gradient(from var(--beam-angle, 0deg), #34303e 0%, #8b5cf6 40%, #06b6d4 50%, #34303e 60%) border-box;
+  box-shadow: 0 0 15px -6px #8b5cf655;
+  font-weight: 500;
+  font-size: clamp(.8rem, 1.45vw, 1.4rem);
+}
+.beam-link:is(:hover, :focus-visible) {
+  --surface: #312339;
+  opacity: 1;
+  box-shadow: 0 0 20px -5px #8b5cf688;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beam-link { animation: beam-spin 2s linear infinite; transition: transform .18s, box-shadow .2s; }
+  .beam-link:hover { transform: scale(1.02); }
+  .beam-link:active { transform: scale(.98); }
+}
+.metal {background:linear-gradient(180deg,#646973 0%,#bbccd7 100%);background-clip:text;-webkit-text-fill-color:transparent}
+h1,h2 {text-transform:uppercase;font-weight:700;letter-spacing:-.018em;line-height:1.18}
+h1 {text-align:center;white-space:nowrap;font-size:clamp(2rem,12vw,19rem);padding:.04em 0 .12em}
+.photo {position:absolute;top:21%;bottom:7%;left:50%;translate:-50% 0;width:min(43vw,51vh,34rem);pointer-events:none;z-index:1}
+.photo img {width:100%;height:100%;object-fit:contain;transition:transform .35s ease-out}
+.hero-foot {position:relative;z-index:2;margin-top:auto;padding-bottom:clamp(1.5rem,3vw,3rem);align-items:flex-end}
+.hero-foot p {max-width:15em;font-size:clamp(.85rem,1.4vw,1.45rem);line-height:1.3}
+.contact-pill {display:inline-flex;align-items:center;gap:.6rem;border-radius:3rem;padding:.9rem 1.75rem;background:linear-gradient(123deg,#18011f 7%,#b600a8 37%,#7621b0 72%,#be4c00);box-shadow:4px 4px 12px #7721b1 inset;outline:2px solid white;outline-offset:-3px;color:white;font-weight:500}
+.marquee {padding:clamp(5rem,10vw,10rem) 0 2rem;overflow:hidden}
+.strip {display:flex;width:max-content;gap:.75rem;margin-bottom:.75rem;will-change:transform}
+.strip img {width:clamp(13rem,30vw,420px);aspect-ratio:420/270;object-fit:cover;border-radius:1rem;background:#19191d}
+.about {position:relative;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:3rem;padding:6rem var(--pad);text-align:center}
+h2 {font-size:clamp(3rem,10vw,10rem);text-align:center}
+.about p {max-width:min(56vw,560px);font-size:clamp(1rem,2vw,1.35rem);line-height:1.65}
+.corner {position:absolute;width:clamp(4rem,13vw,13rem);pointer-events:none}
+.c0,.c2 {top:4%}.c1,.c3 {bottom:6%}.c0,.c1 {left:4%}.c2,.c3 {right:4%}
+.profile,.projects {padding:clamp(4rem,8vw,8rem) var(--pad);border-radius:clamp(2.5rem,5vw,4rem) clamp(2.5rem,5vw,4rem) 0 0}
+.profile {background:white;color:#0c0c0c;padding-bottom:5rem}
+.profile h2,.projects h2 {margin-bottom:3rem}
+.empty,.project-card {max-width:64rem;margin:auto}
+.social-profiles {display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem 2rem;text-align:center}
+.social-profiles .beam-link {min-width:9rem;gap:.5rem;color:#fff}
+h3 {font-size:clamp(1.25rem,2.8vw,2.4rem);font-weight:600}
+.social-profiles p {margin-top:.5rem;color:#555;font-size:.875rem}
+.projects {position:relative}
+.empty,.project-card {padding:clamp(1.5rem,4vw,4rem);border:2px solid #d7e2ea;border-radius:2.5rem}
+.empty svg {margin-bottom:1rem}.empty p {margin-top:.6rem}
+.project-card {position:sticky;min-height:65svh;background:#0c0c0c;transform-origin:top;margin-bottom:8vh}
+.project-card a {display:inline-flex;gap:.5rem;align-items:center;border:2px solid;border-radius:2rem;padding:.6rem 1rem;margin:.8rem 0}
+.project-images {display:grid;grid-template-columns:2fr 3fr;gap:.6rem}
+.project-images img {width:100%;height:100%;max-height:45vh;object-fit:cover;border-radius:2rem}
+.project-images img:nth-child(3) {grid-column:2;grid-row:1 / span 2}
+footer {border-top:1px solid #444;padding:2rem var(--pad);flex-wrap:wrap}
+footer h2 {font-size:1.4rem}
+footer .beam-link {gap:.5rem;letter-spacing:.065em}
+@media(max-width:639px){
+ .hero {min-height:38rem}.hero-foot {align-items:center;gap:.65rem}.hero-foot p {max-width:12em;font-size:.78rem}.contact-pill {font-size:.8rem;padding:.85rem 1rem}
+ .photo {top:26%;bottom:15%;width:min(73vw,20rem)}.about p {max-width:32rem}.about {gap:2rem}
+}
+@media(prefers-reduced-motion:reduce){.marquee {display:none}.photo img {transition:none}}
+
+.hero h1 {text-transform:none}
+.hero nav {flex-wrap:wrap;column-gap:clamp(.5rem,2vw,2rem);row-gap:.25rem}
+.languages {display:inline-flex;align-items:center;border:1px solid #646973;border-radius:2rem;padding:.125rem}
+.languages button {min-width:2.4rem;min-height:2.5rem;border-radius:2rem;font-weight:600;font-size:.875rem}
+.languages button[aria-pressed="true"] {background:#d7e2ea;color:#0c0c0c}
+.languages button:focus-visible {outline:2px solid #ec9eff;outline-offset:2px}
+nav a.beam-link {gap:.4rem;text-transform:uppercase;letter-spacing:.065em}

@@ -1,0 +1,20 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0c">
+  <title>Trần Văn Đức — Portfolio</title>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    // Vite handles TSX; a plain static server serves the built application.
+    if (import.meta.env) {
+      import('./main.tsx');
+    } else {
+      location.replace('./dist/index.html' + location.search + location.hash);
+    }
+  </script>
+</body>
+</html>

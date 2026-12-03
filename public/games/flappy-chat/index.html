@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#180e29">
+  <title>Flappy Chat</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+  <main>
+    <a class="back" href="../../index.html#projects">← Dự án của NETO</a>
+    <div class="stage" id="stage">
+      <canvas id="game" width="360" height="540" aria-label="Đường bay qua các bong bóng chat"></canvas>
+    <div class="scores"><button id="sound" type="button" aria-label="Âm thanh" aria-pressed="true">Âm thanh: Bật</button><span>Điểm <strong id="score">0</strong></span><span>Kỷ lục <strong id="best">0</strong></span></div>
+      <div id="overlay" class="overlay">
+        <h1 id="game-title" class="title-sign"><span>Flappy</span> <span>Chat</span></h1>
+        <h1 id="message" hidden>Game Over</h1>
+        <label class="pilot" id="pilot">Tên người chơi<input id="player" autocomplete="nickname" maxlength="20" placeholder="Phi công"></label>
+        <p id="summary">Chạm để bay qua khe chat.</p>
+        <div class="end-grid" id="end-panel" hidden>
+          <section class="end-card" aria-label="Kết quả">
+            <div class="result-numbers">
+              <span>Điểm <strong id="result-score">0</strong></span>
+              <span>Kỷ lục <strong id="result-best">0</strong></span>
+            </div>
+            <p class="medal" id="medal"></p>
+          </section>
+          <section class="end-card rankings" aria-labelledby="rank-title">
+            <h2 id="rank-title">Bảng xếp hạng</h2>
+            <div class="rank-switch" aria-label="Khoảng thời gian" role="group">
+              <button id="daily" type="button" aria-pressed="true">Hôm nay</button>
+              <button id="all-time" type="button" aria-pressed="false">Mọi thời điểm</button>
+            </div>
+            <ol id="ranks" aria-live="polite"></ol>
+            <small>Trên thiết bị này</small>
+          </section>
+        </div>
+        <div class="game-actions"><button id="home" type="button" hidden>Trang chủ</button><button id="start" type="button">Bắt đầu bay <span aria-hidden="true">▸</span></button></div>
+      </div>
+    </div>
+    <p class="controls">Chạm màn chơi hoặc nhấn Space để bay.</p>
+  </main>
+  <script type="module" src="game.js?v=7"></script>
+</body>
+</html>

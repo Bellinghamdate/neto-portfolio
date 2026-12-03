@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tính tiền phòng trọ · NETO</title><link rel="stylesheet" href="room.css?v=reviewer5"><link rel="stylesheet" href="widgets.css?v=reviewer5"></head><body><div class="ux u417">
+  <aside class="u417-sb" aria-label="Sidebar">
+    <div class="u417-hd"><img class="side-avatar" width="40" height="40" src="neto.png" alt="Avatar 3D của NETO"><b class="u417-lb">NETO</b></div>
+    <ul class="u417-nav">
+      <li class="u417-pl" aria-hidden="true"></li>
+      <li><a class="u417-it" href="#home" aria-current="page"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8.2 9 3.2l6 5V15h-3.8v-3.8H6.8V15H3z"/></svg><span class="u417-lb">Trang chủ</span></a></li>
+      <li><a class="u417-it" href="#history"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2.8" y="3.8" width="12.4" height="11.4" rx="2"/><path d="M2.8 7.5h12.4M6.2 2.5v2.6M11.8 2.5v2.6"/></svg><span class="u417-lb">Lịch sử</span></a></li>
+    <li><a class="u417-it" href="#guide"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3h12v12H3zM6 7h6M6 10h4"/></svg><span class="u417-lb">Hướng dẫn sử dụng</span></a></li><li><a class="u417-it" href="#reviews"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m9 2 2 4.5 5 .6-3.6 3.5.9 5L9 13.2l-4.3 2.4.9-5L2 7.1l5-.6z"/></svg><span class="u417-lb">Đánh giá</span></a></li></ul>
+    <button class="u417-tg" type="button" aria-expanded="true" aria-label="Thu gọn menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
+  </aside>
+</div><main>
+<a href="../../index.html#projects">← Dự án của NETO</a><h1>Tính tiền phòng trọ</h1>
+<div id="historyView" hidden><section><h2>Lịch sử tính tiền</h2><div id="entries"></div></section></div><section id="guideView" hidden><h2>Hướng dẫn sử dụng</h2><ol><li>Bấm ngày tính tiền, chọn ngày rồi bấm Xác nhận. Đặt tên phòng. Mỗi tháng có một bảng, ngày hiển thị là ngày tính của bảng đó.</li><li>Thêm tên từng người ở trong phòng.</li><li>Nhập từng khoản. Chọn tổng hóa đơn để chia đều, giá mỗi người để tính riêng, hoặc công tơ để lấy chênh lệch chỉ số nhân với đơn giá.</li><li>Đánh dấu những người phải trả khoản đó. Ví dụ, phí gửi xe chỉ đánh dấu người có xe.</li><li>Kéo nút tính tiền, rồi mở tên từng người ở phần kết quả để xem chi tiết. Bấm Sao chép kết quả để gửi nhóm. Mỗi lần kéo để tính thành công sẽ tạo một kết quả riêng trong Lịch sử trên trình duyệt này.</li></ol></section><div id="homeView"><header><label>Tên phòng<input id="room"></label><div>Ngày tính tiền<input id="month" type="hidden"><button id="dateLabel" aria-expanded="false" aria-controls="calendar"></button><div id="calendar" inert><div class="calendar-inner"><div class="ux u431">
+  <div class="u431-c">
+    <div class="u431-hd"><b aria-live="polite"></b><button type="button" class="u431-nav" aria-label="Tháng trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button><button type="button" class="u431-nav" aria-label="Tháng sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
+    <div class="u431-wk" aria-hidden="true"></div>
+    <div class="u431-gw"><i class="u431-sel" aria-hidden="true"></i><div class="u431-g" role="grid" aria-label="Ngày tính tiền"></div></div>
+    <button id="applyDate" type="button">Xác nhận</button>
+  </div>
+  <p class="u431-live" role="status"></p>
+</div></div></div></div></header>
+<section><h2>Người ở</h2><div id="members"></div><button id="add">+ Thêm người</button></section>
+<section><h2>Các khoản tháng này</h2><div id="charges"></div><button id="extra">+ Thêm khoản khác</button></section>
+<section><h2>Kết quả chia tiền</h2><div class="ux u462">
+  <div class="u462-tr">
+    <i class="u462-fill"></i>
+    <span class="u462-lb u462-sh" aria-hidden="true">Kéo để tính tiền</span>
+    <span class="u462-lb u462-ok" aria-hidden="true">Đã tính</span>
+    <div class="u462-th" role="slider" tabindex="0" aria-label="Kéo để tính tiền" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <svg class="u462-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/><path d="m4 7 5 5-5 5" transform="translate(-1 0)"/></svg>
+      <svg class="u462-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4.5 4.5 8.5-9.5"/></svg>
+    </div>
+    <i class="u462-ring"></i>
+  </div>
+  <p class="u462-live" role="status"></p>
+</div><p role="status" id="issue"></p><div id="bill" hidden><div id="results"></div><button id="copy">Sao chép kết quả</button></div><p role="status" id="status"></p></section></div><section id="reviewsView" hidden aria-labelledby="reviewsTitle"><h2 id="reviewsTitle">Đánh giá</h2><div id="reviewList"></div></section></main><dialog id="feedback" aria-labelledby="rating-title"><form id="feedbackForm"><div class="ux u016">
+  <h2 id="rating-title" class="u016-q">Bạn thấy lần tính này thế nào?</h2>
+  <div class="u016-stars" role="slider" tabindex="0" aria-label="Số sao đánh giá" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Chưa đánh giá">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="u016-g" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFD66B"/><stop offset=".6" stop-color="#FFAA2C"/><stop offset="1" stop-color="#FF7A45"/></linearGradient></defs></svg>
+  </div>
+  <div class="u016-out" aria-hidden="true"><span class="u016-score">0.0</span><span class="u016-word"><span>Chọn số sao</span></span></div>
+</div>
+<label>Tên người đánh giá<input id="reviewer" name="reviewer" autocomplete="name" required maxlength="80"></label>
+<label>Bình luận (tùy chọn)<textarea id="comment" rows="3" maxlength="1000"></textarea></label>
+<p id="feedbackError" role="status"></p><footer><button type="submit">Xác nhận</button></footer></form></dialog><script type="module" src="room.js?v=fees7"></script><script type="module" src="widgets.js?v=reviewer5"></script><script type="module" src="rating.js?v=reviewer5"></script></body></html>
